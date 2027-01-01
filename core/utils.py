@@ -190,14 +190,14 @@ def getParams(url, data, GET):
 
 
 def writer(obj, path):
-    kind = str(type(obj)).split('\'')[0]
-    if kind == 'list' or kind == 'tuple':
-        obj = '\n'.join(obj)
-    elif kind == 'dict':
+    if isinstance(obj, (list, tuple)):
+        obj = '\n'.join(str(item) for item in obj)
+    elif isinstance(obj, dict):
         obj = json.dumps(obj, indent=4)
-    savefile = open(path, 'w+')
-    savefile.write(str(obj.encode('utf-8')))
-    savefile.close()
+    elif not isinstance(obj, str):
+        obj = str(obj)
+    with open(path, 'w', encoding='utf-8') as savefile:
+        savefile.write(obj)
 
 
 def reader(path):
